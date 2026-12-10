@@ -23,7 +23,7 @@ M0 and M1 are done. Both contracts are implemented to `SPEC.md`, tested (29 test
 
 ## Next step
 
-M2 is in `solaroll-meter-gateway`: verify device reports, submit `report_usage` as `solaroll-gateway`, and turn `power_off` events into meter commands. Contract ids have been passed to akinyemi07 for `solaroll-operator-web` (M3). Here, only fixes and Wave issues (M4) remain.
+M4 is done here: `docs/THREAT_MODEL.md` and 11 Wave issues (#1 to #11, 100 to 200 points, labelled `wave`). Next: review and merge akinyemi07's M3 pull request in `solaroll-operator-web` locally with `--no-ff`, then apply to Drips Wave. During a Wave, review within 24 hours (`docs/standards/05-waves-and-issues.md`).
 
 ## Open questions
 
