@@ -1,0 +1,21 @@
+[package]
+name = "solaroll-revenue"
+description = "Solaroll revenue: each operator's split between operator and investors, revenue from the meter contract, and claims."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+crate-type = ["lib", "cdylib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+solaroll-types = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
