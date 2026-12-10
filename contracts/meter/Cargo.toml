@@ -19,3 +19,5 @@ solaroll-types = { workspace = true }
 
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }
+# Signs usage reports in tests like a device would. Never used outside tests.
+ed25519-dalek = "2.2.0"
