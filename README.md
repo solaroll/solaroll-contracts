@@ -35,8 +35,9 @@ The full interface (functions, storage, errors, events and rules) is in [`SPEC.m
 | Milestone | State |
 | --- | --- |
 | M0 bootstrap: spec, workspace, constructors, CI | done |
-| M1 contracts: signed usage, charges, power_off, splits, claims, testnet deploy | next |
-| M2 gateway and simulator, M3 operator web, M4 Wave-ready | planned |
+| M1 contracts: signed usage, charges, power_off, splits, claims, testnet deploy | done; ids in [`deployments/testnet.json`](deployments/testnet.json) |
+| M2 gateway and simulator, M3 operator web | in progress |
+| M4 Wave-ready | planned |
 
 Not audited. Testnet only; do not use with real funds. See [`HANDOFF.md`](HANDOFF.md) for the current state and the next step.
 
@@ -48,7 +49,7 @@ Requirements: [Rust via rustup](https://rustup.rs) and the [Stellar CLI](https:/
 git clone https://github.com/solaroll/solaroll-contracts.git
 cd solaroll-contracts
 stellar contract build --locked     # wasm in target/wasm32v1-none/release/
-cargo test                          # unit tests for every crate
+cargo test                          # needs the wasm above: meter tests load it
 cargo clippy --all-targets -- -D warnings
 python3 scripts/check-wasm-sizes.py # compare with size-budgets.json
 ```
