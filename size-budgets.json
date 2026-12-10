@@ -1,7 +1,7 @@
 {
-  "_comment": "Byte ceiling per contract wasm, checked by scripts/check-wasm-sizes.py after `stellar contract build`. Each budget is the size measured at the latest milestone plus about 20%, rounded up to 100 bytes. Raise a budget deliberately, in the pull request that needs the room, and say why in that pull request. M0 sizes (2026-12-10): meter 1513, revenue 1568 bytes.",
+  "_comment": "Byte ceiling per contract wasm, checked by scripts/check-wasm-sizes.py after `stellar contract build`. Each budget is the size measured at the latest milestone plus about 20%, rounded up to 100 bytes. Raise a budget deliberately, in the pull request that needs the room, and say why in that pull request. M1 sizes (2026-12-10): meter 11200, revenue 9714 bytes.",
   "budgets": {
-    "solaroll_meter": 1900,
-    "solaroll_revenue": 1900
+    "solaroll_meter": 13500,
+    "solaroll_revenue": 11700
   }
 }
