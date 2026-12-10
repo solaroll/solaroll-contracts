@@ -2,6 +2,30 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-12-10: Testnet token is a test USDC issued by the admin identity
+
+- Status: accepted
+- Context: HANDOFF listed this as open: a deployer-issued test USDC, or Circle's testnet USDC.
+- Decision: `scripts/deploy-testnet.sh` issues `USDC:<admin>` and wraps it in its Stellar Asset Contract, as CropVane and KoloCred did.
+- Reason: the admin can mint test credit for any household or demo at once, with no faucet limits.
+- Consequences: the token id changes if the admin identity changes. Switching to Circle's testnet USDC is a redeploy, not a code change.
+
+## 2026-12-10: The meter contract type is `MeterContract`
+
+- Status: accepted
+- Context: `SPEC.md` names the stored record `Meter`, and both cannot be called `Meter` in Rust.
+- Decision: the record keeps the spec's name `Meter`; the contract type is `MeterContract`, so its Rust client is `MeterContractClient`.
+- Reason: the record name appears in the contract interface that clients generate bindings from; the contract type name does not.
+- Consequences: none on chain.
+
+## 2026-12-10: Meter tests load the revenue wasm, not its crate
+
+- Status: accepted
+- Context: depending on another contract's crate in tests breaks the Windows GNU linker ("export ordinal too large").
+- Decision: `meter` tests import `target/wasm32v1-none/release/solaroll_revenue.wasm` with `contractimport!`; build the wasm before `cargo test`. CI already does.
+- Reason: tests the exact wasm that gets deployed and keeps local Windows builds working.
+- Consequences: `cargo test` on a clean checkout fails until `stellar contract build` has run.
+
 ## 2026-12-10: Revenue goes to the operator until a split is configured; one split per operator in v1
 
 - Status: accepted
