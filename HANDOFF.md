@@ -6,7 +6,7 @@ Last updated: 2026-12-10
 
 ## Status
 
-Owner accounts: the GitHub organization `solaroll` is owned by **OTimileyin**, with **akinyemi07** as a member. OTimileyin builds this repo and `solaroll-meter-gateway`, committing as `OTimileyin <279148355+OTimileyin@users.noreply.github.com>`; akinyemi07 builds `solaroll-operator-web` under his own account. No AI co-author lines; merges are done locally (`docs/standards/11-wave-launch.md`, Part A).
+Owner accounts: the GitHub organization `solaroll` is owned by **OTimileyin** and **akinyemi07** (both owners). OTimileyin builds this repo and `solaroll-meter-gateway`, committing as `OTimileyin <279148355+OTimileyin@users.noreply.github.com>`; akinyemi07 builds `solaroll-operator-web` under his own account. No AI co-author lines; merges are done locally (`docs/standards/11-wave-launch.md`, Part A).
 
 M0 bootstrap is done: `SPEC.md` covers both contracts in full, the workspace builds, each contract has its constructor, views and error codes with tests, and CI runs format, wasm build, clippy, size budgets, tests, coverage, audit and secret scan.
 
