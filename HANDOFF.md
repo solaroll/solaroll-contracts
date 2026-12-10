@@ -8,14 +8,14 @@ Last updated: 2026-12-10
 
 Owner accounts: the GitHub organization `solaroll` is owned by **OTimileyin** and **akinyemi07** (both owners). OTimileyin builds this repo and `solaroll-meter-gateway`, committing as `OTimileyin <279148355+OTimileyin@users.noreply.github.com>`; akinyemi07 builds `solaroll-operator-web` under his own account. No AI co-author lines; merges are done locally (`docs/standards/11-wave-launch.md`, Part A).
 
-M0 bootstrap is done: `SPEC.md` covers both contracts in full, the workspace builds, each contract has its constructor, views and error codes with tests, and CI runs format, wasm build, clippy, size budgets, tests, coverage, audit and secret scan.
+M0 and M1 are done. Both contracts are implemented to `SPEC.md`, tested (29 tests, including conservation over a full day) and deployed to testnet. Ids: `deployments/testnet.json` (meter `CCSJIBON…TEZJU`, revenue `CA73COPR…OZLS5`, test USDC `CDRJPFWT…IR3DJ`). The gateway identity `solaroll-gateway` is the stored gateway.
 
 ## Done in the last session
 
-- `SPEC.md`: `meter` and `revenue` in full, the signed usage message, the charge rule, `power_off`, splits, claims, conservation and deployment order.
-- `solaroll-types`: constants, `usage_message`, `charge_for`, `valid_tariff`, `PendingUpgrade`, with tests.
-- Constructors: `revenue(admin, token)`, `meter(admin, token, revenue, gateway)`.
-- Decisions: default split, deployment order, signature traps, two accepted audit advisories, Windows GNU builds.
+- `revenue`: `set_meter_contract`, `configure`, `receive`, `claim`, views, admin and timed upgrades, with 11 tests.
+- `meter`: `register_meter`, `top_up`, `report_usage` (ed25519, replay check, charge capped at credit, `power_off`), `set_tariff`, `set_gateway`, views, admin and timed upgrades, with 13 tests.
+- `scripts/deploy-testnet.sh`; deployed and linked on testnet.
+- Size budgets raised to the M1 sizes plus 20%.
 
 ## In progress
 
@@ -23,17 +23,16 @@ M0 bootstrap is done: `SPEC.md` covers both contracts in full, the workspace bui
 
 ## Next step
 
-M1, in this order (each a few small commits, spec already written): `revenue` (`set_meter_contract`, `configure`, `receive`, `claim`, views, admin and upgrades); `meter` (`register_meter`, `top_up`, `report_usage` with ed25519 and sequence checks, `set_tariff`, `set_gateway`, views, admin and upgrades); tests for signed usage (valid, bad signature, replay), charges capped at credit, `power_off`, an exact split, claims, and conservation; `scripts/deploy-testnet.sh` writing `deployments/testnet.json`; send the contract ids to akinyemi07 for `solaroll-operator-web`.
+M2 is in `solaroll-meter-gateway`: verify device reports, submit `report_usage` as `solaroll-gateway`, and turn `power_off` events into meter commands. Contract ids have been passed to akinyemi07 for `solaroll-operator-web` (M3). Here, only fixes and Wave issues (M4) remain.
 
 ## Open questions
 
-- Testnet asset: a test USDC issued by the deployer, as CropVane and KoloCred did, unless the owners prefer Circle's testnet USDC.
 - The signed message has no network or contract id (SPEC.md, "Open questions").
 
 ## Things that will bite you
 
 - On Windows, set `RUSTUP_TOOLCHAIN=1.100.0-x86_64-pc-windows-gnu`; otherwise rustup starts downloading the MSVC toolchain. When a test uses another contract's crate as a dev-dependency, the Windows GNU linker can fail with "export ordinal too large"; use the linker wrapper per command, never in repo config.
-- `meter` tests in M1 need the real token and the real revenue contract: register a Stellar Asset Contract and the revenue wasm in tests.
+- `meter` tests load `target/wasm32v1-none/release/solaroll_revenue.wasm`: run `stellar contract build` before `cargo test`.
 - Device signatures in tests: generate an ed25519 key with `ed25519-dalek` as a dev-dependency only, sign `usage_message`, never commit a key.
 
 ## Do not change without asking
