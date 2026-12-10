@@ -37,9 +37,9 @@ The full interface (functions, storage, errors, events and rules) is in [`SPEC.m
 | M0 bootstrap: spec, workspace, constructors, CI | done |
 | M1 contracts: signed usage, charges, power_off, splits, claims, testnet deploy | done; ids in [`deployments/testnet.json`](deployments/testnet.json) |
 | M2 gateway and simulator, M3 operator web | in progress |
-| M4 Wave-ready | planned |
+| M4 Wave-ready: threat model and Wave issues | done in the contracts and gateway repos |
 
-Not audited. Testnet only; do not use with real funds. See [`HANDOFF.md`](HANDOFF.md) for the current state and the next step.
+Not audited. Testnet only; do not use with real funds. Threat model: [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md). See [`HANDOFF.md`](HANDOFF.md) for the current state and the next step.
 
 ## Quick start
 
