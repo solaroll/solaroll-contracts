@@ -1,0 +1,19 @@
+[package]
+name = "solaroll-types"
+description = "Shared constants, the usage-report message and the charge rule for the Solaroll contracts."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
