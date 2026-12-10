@@ -46,6 +46,7 @@ The **M** column says which milestone implements each function. Everything in th
 | `usage_message(meter_id, wh, report_seq) -> Bytes` | 48 bytes | what the device signs: `meter_id` (32 bytes) then `wh` and `report_seq`, each 8 bytes big-endian |
 | `charge_for(wh, tariff_per_kwh, credit) -> i128` | `min(wh * tariff_per_kwh / 1000, credit)`, rounded down | the one place a charge is computed |
 | `valid_tariff(tariff) -> bool` | `0 < tariff <= MAX_TARIFF` | the one place a tariff is checked |
+| `RevenueInterface` / `RevenueClient` | `receive(meter_contract, operator, amount)` | the one call `meter` makes on `revenue` |
 
 `wh * tariff_per_kwh` is computed in `i128`: the largest product, `u64::MAX * MAX_TARIFF`, is about 1.8 × 10^29, far below `i128::MAX` (1.7 × 10^38), so it cannot overflow.
 

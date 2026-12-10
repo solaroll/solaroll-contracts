@@ -5,7 +5,7 @@
 //! `solaroll-types`"); change the specification first.
 #![no_std]
 
-use soroban_sdk::{contracttype, Bytes, BytesN, Env};
+use soroban_sdk::{contractclient, contracttype, Address, Bytes, BytesN, Env};
 
 /// About one day of ledgers at Stellar's usual 5-second close time.
 pub const DAY_IN_LEDGERS: u32 = 17_280;
@@ -44,6 +44,13 @@ pub const USAGE_MESSAGE_LEN: u32 = 48;
 pub struct PendingUpgrade {
     pub wasm_hash: BytesN<32>,
     pub executable_at: u32,
+}
+
+/// The call the meter contract makes on the revenue contract after it has
+/// transferred a charge there.
+#[contractclient(name = "RevenueClient")]
+pub trait RevenueInterface {
+    fn receive(env: Env, meter_contract: Address, operator: Address, amount: i128);
 }
 
 /// The bytes a meter's device key signs: `meter_id`, then `wh` and
