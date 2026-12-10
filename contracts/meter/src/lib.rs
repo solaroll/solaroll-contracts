@@ -264,7 +264,7 @@ impl MeterContract {
         let mut meter = load_meter(&env, &meter_id);
         token::TokenClient::new(&env, &get(&env, &DataKey::Token)).transfer(
             &payer,
-            &env.current_contract_address(),
+            env.current_contract_address(),
             &amount,
         );
         meter.credit += amount;
