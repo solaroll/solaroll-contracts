@@ -12,7 +12,7 @@ fn constructor_stores_admin_token_revenue_and_gateway() {
     let gateway = Address::generate(&env);
 
     let id = env.register(
-        Meter,
+        MeterContract,
         (
             admin.clone(),
             token.clone(),
@@ -20,7 +20,7 @@ fn constructor_stores_admin_token_revenue_and_gateway() {
             gateway.clone(),
         ),
     );
-    let meter = MeterClient::new(&env, &id);
+    let meter = MeterContractClient::new(&env, &id);
 
     assert_eq!(meter.admin(), admin);
     assert_eq!(meter.token(), token);
